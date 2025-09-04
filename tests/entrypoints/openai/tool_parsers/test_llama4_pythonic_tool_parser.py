@@ -31,6 +31,24 @@ MORE_TYPES_FUNCTION_CALL = FunctionCall(
     '"passed_test": true, '
     '"aliases": ["John", "Johnny"]}',
 )
+NEGATIVE_NUMBERS_FUNCTION_OUTPUT = ("[register_user(name='Doe', "
+                                    "balance=-3.5, "
+                                    "age=-200, "
+                                    "passed_test=False, "
+                                    "x={'xx': [1, 2]})]")
+NEGATIVE_NUMBERS_FUNCTION_CALL = FunctionCall(
+    name="register_user",
+    arguments='{"name": "Doe", '
+    '"balance": -3.5, '
+    '"age": -200, '
+    '"passed_test": false, '
+    '"x": {"xx": [1, 2]}}',
+)
+DOUBLE_QUOTE_FUNCTION_OUTPUT = '[get_weather(city="LA", metric="C")]'
+DOUBLE_QUOTE_FUNCTION_CALL = FunctionCall(
+    name="get_weather",
+    arguments='{"city": "LA", "metric": "C"}',
+)
 PARAMETERLESS_FUNCTION_OUTPUT = "[get_weather()]"
 PARAMETERLESS_FUNCTION_CALL = FunctionCall(
     name="get_weather",
@@ -88,6 +106,20 @@ TEST_CASES = [
     pytest.param(False,
                  MORE_TYPES_FUNCTION_OUTPUT, [MORE_TYPES_FUNCTION_CALL],
                  id="more_types_nonstreaming"),
+    pytest.param(True,
+                 NEGATIVE_NUMBERS_FUNCTION_OUTPUT,
+                 [NEGATIVE_NUMBERS_FUNCTION_CALL],
+                 id="negative_numbers_streaming"),
+    pytest.param(False,
+                 NEGATIVE_NUMBERS_FUNCTION_OUTPUT,
+                 [NEGATIVE_NUMBERS_FUNCTION_CALL],
+                 id="negative_numbers_nonstreaming"),
+    pytest.param(True,
+                 DOUBLE_QUOTE_FUNCTION_OUTPUT, [DOUBLE_QUOTE_FUNCTION_CALL],
+                 id="double_quote_streaming"),
+    pytest.param(False,
+                 DOUBLE_QUOTE_FUNCTION_OUTPUT, [DOUBLE_QUOTE_FUNCTION_CALL],
+                 id="double_quote_nonstreaming"),
     pytest.param(True,
                  PARAMETERLESS_FUNCTION_OUTPUT, [PARAMETERLESS_FUNCTION_CALL],
                  id="parameterless_streaming"),

@@ -212,6 +212,11 @@ def _get_parameter_value(val: ast.expr) -> Any:
         }
     elif isinstance(val, ast.List):
         return [_get_parameter_value(v) for v in val.elts]
+    elif (isinstance(val, ast.UnaryOp) and isinstance(val.op, ast.USub)
+          and isinstance(val.operand, ast.Constant)
+          and isinstance(val.operand.value, (int, float))):
+        # Handle negative numbers
+        return -val.operand.value
     else:
         raise _UnexpectedAstError("Tool call arguments must be literals")
 
