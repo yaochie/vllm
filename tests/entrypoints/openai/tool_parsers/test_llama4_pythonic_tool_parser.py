@@ -44,6 +44,12 @@ NEGATIVE_NUMBERS_FUNCTION_CALL = FunctionCall(
     '"passed_test": false, '
     '"x": {"xx": [1, 2]}}',
 )
+LOWER_CASE_BOOL_FUNCTION_OUTPUT = ("[get_weather(city='LA', "
+                                   "celsius=true, day=false)]")
+LOWER_CASE_BOOL_FUNCTION_CALL = FunctionCall(
+    name="get_weather",
+    arguments='{"city": "LA", "celsius": true, "day": false}',
+)
 DOUBLE_QUOTE_FUNCTION_OUTPUT = '[get_weather(city="LA", metric="C")]'
 DOUBLE_QUOTE_FUNCTION_CALL = FunctionCall(
     name="get_weather",
@@ -114,6 +120,14 @@ TEST_CASES = [
                  NEGATIVE_NUMBERS_FUNCTION_OUTPUT,
                  [NEGATIVE_NUMBERS_FUNCTION_CALL],
                  id="negative_numbers_nonstreaming"),
+    pytest.param(True,
+                 LOWER_CASE_BOOL_FUNCTION_OUTPUT,
+                 [LOWER_CASE_BOOL_FUNCTION_CALL],
+                 id="lower_case_bool_streaming"),
+    pytest.param(False,
+                 LOWER_CASE_BOOL_FUNCTION_OUTPUT,
+                 [LOWER_CASE_BOOL_FUNCTION_CALL],
+                 id="lower_case_bool_nonstreaming"),
     pytest.param(True,
                  DOUBLE_QUOTE_FUNCTION_OUTPUT, [DOUBLE_QUOTE_FUNCTION_CALL],
                  id="double_quote_streaming"),

@@ -217,6 +217,13 @@ def _get_parameter_value(val: ast.expr) -> Any:
           and isinstance(val.operand.value, (int, float))):
         # Handle negative numbers
         return -val.operand.value
+    elif isinstance(val, ast.Name):
+        # Handle lowercase booleans
+        if val.id == "true":
+            return True
+        elif val.id == "false":
+            return False
+        raise _UnexpectedAstError("Tool call arguments must be literals")
     else:
         raise _UnexpectedAstError("Tool call arguments must be literals")
 
